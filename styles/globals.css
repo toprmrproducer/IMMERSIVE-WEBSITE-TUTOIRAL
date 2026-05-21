@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050509;
+  --champagne: #f2d28b;
+  --ivory: #f6f3f0;
+  --grey: #9e9eae;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #050509;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 210, 139, 0.3);
+  border-radius: 2px;
+}
+
+/* ─── Custom Cursor ─── */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--champagne);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(242, 210, 139, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+body.cursor-hovering .cursor-dot {
+  width: 4px;
+  height: 4px;
+}
+
+body.cursor-hovering .cursor-ring {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(242, 210, 139, 0.9);
+}
+
+/* ─── Typography helpers ─── */
+.display-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+
+.label-small {
+  font-family: "Inter", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.body-copy {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--grey);
+}
+
+/* ─── Button styles ─── */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.75rem;
+  border: 1px solid rgba(242, 210, 139, 0.6);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--champagne);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(242, 210, 139, 0.06);
+  border-color: rgba(242, 210, 139, 0.9);
+  transform: translateY(-1px);
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.8rem;
+  border: 1px solid var(--champagne);
+  border-radius: 9999px;
+  background: var(--champagne);
+  color: #050509;
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-solid:hover {
+  background: #e8c370;
+  transform: translateY(-1px);
+}
+
+/* ─── Vignette overlay ─── */
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(5, 5, 9, 0.7) 100%
+  );
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ─── Section divider ─── */
+.divider-gold {
+  width: 40px;
+  height: 1px;
+  background: rgba(242, 210, 139, 0.4);
+  margin: 1.5rem auto;
+}
+
+/* ─── Loading bar ─── */
+.loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--champagne), transparent);
+  z-index: 9997;
+  transition: width 0.3s ease;
+}
+
+/* ─── Experience video stage ─── */
+#experienceVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Scroll hint animations ─── */
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+  50%       { opacity: 1;   transform: translateX(-50%) translateY(6px); }
+}
+
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Prevent browser smooth-scroll from fighting ScrollTrigger */
+html {
+  scroll-behavior: auto !important;
+}
+
+/* ─── Lenis ─── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(242, 210, 139, 0.22);
+  color: #f6f3f0;
+}
