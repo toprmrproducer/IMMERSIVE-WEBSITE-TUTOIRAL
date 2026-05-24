@@ -207,7 +207,7 @@ export default function Experience() {
             padding: "0 40px 0 24px",
           }}
         >
-          <FrameText frame={currentFrame} />
+          <FrameText frame={currentFrame} visible={true} />
         </div>
 
         {/* CENTER — video */}
@@ -291,7 +291,7 @@ export default function Experience() {
             padding: "0 24px 0 40px",
           }}
         >
-          <BuyCard frame={currentFrame} />
+          <BuyCard frame={currentFrame} visible={true} />
         </div>
 
         {/* Chapter dots */}
